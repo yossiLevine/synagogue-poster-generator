@@ -473,7 +473,7 @@ export default function Home({ synagogueId = null }) {
                 <p className="font-frank text-base font-bold text-primary leading-none group-hover:underline">מחולל מודעות</p>
                 <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  עתים לבינה
+                  Hebcal
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5 group-hover:text-primary transition-colors flex items-center gap-1">
@@ -611,7 +611,7 @@ export default function Home({ synagogueId = null }) {
                       <span className="text-muted-foreground">טיוטה מוכנה</span>
                     )}
                     <button onClick={async () => {
-                      if(!confirm('זה ימחק את הטיוטה הנוכחית ויאתחל אותה לפי לוח עתים לבינה. להמשיך?')) return;
+                      if(!confirm('זה ימחק את הטיוטה הנוכחית ויאתחל אותה לפי זמני השבוע. להמשיך?')) return;
                       try {
                         const { addToHistory } = await import('@/lib/templates');
                         await addToHistory({ ...liveData, label: 'טיוטה שנמחקה ידנית' });
@@ -796,7 +796,7 @@ export default function Home({ synagogueId = null }) {
                         פרופיל והגדרות בית הכנסת
                       </h2>
                       <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                        ניהול פרטי בית הכנסת, מיקום אופק עתים לבינה, וחוקי חישוב זמני התפילה האוטומטיים
+                        ניהול פרטי בית הכנסת, מיקום האופק, וחוקי חישוב זמני התפילה האוטומטיים
                       </p>
                     </div>
                     <SynagogueSettings 

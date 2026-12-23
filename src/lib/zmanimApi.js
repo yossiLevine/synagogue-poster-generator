@@ -1,5 +1,4 @@
 import { getConfig, PRESET_HORIZONS } from './synagogueConfig.js';
-import { fetchItimZmanimTwoDays } from './itimLeBinaApi.js';
 import { resolveHaftarah } from './haftarot.js';
 const TIMEZONE = 'Asia/Jerusalem';
 
@@ -82,29 +81,7 @@ export async function fetchZmanimTwoDays(dateA, dateB) {
     }
   };
 
-  // 1. Primary: Fetch from official Luach Itim LeBina
-  try {
-    const cityName = cfg.cityName || cfg.horizonName || 'ירושלים';
-    const [itimData, hd] = await Promise.all([
-      fetchItimZmanimTwoDays(dateA, dateB, cityName, cfg.lat, cfg.lng),
-      fetchHebrewDates(),
-    ]);
-
-    if (itimData && itimData.timesA && itimData.timesB) {
-      return {
-        zmanimA: itimData.timesA,
-        zmanimB: itimData.timesB,
-        hebrewDateA: hd.hebrewDateA,
-        hebrewDateB: hd.hebrewDateB,
-        zmanimSource: 'לוח עתים לבינה',
-        itimLocation: itimData.location,
-      };
-    }
-  } catch (err) {
-    console.warn('[Zmanim] Itim LeBina fetch failed, falling back to Hebcal:', err);
-  }
-
-  // 2. Fallback: Hebcal /zmanim
+  // Zmanim from Hebcal /zmanim
   const toZmanimUrl = (d) => `https://www.hebcal.com/zmanim?cfg=json&latitude=${cfg.lat}&longitude=${cfg.lng}&tzid=${TIMEZONE}&date=${d}`;
   try {
     const [resA, resB, hd] = await Promise.all([
@@ -119,10 +96,10 @@ export async function fetchZmanimTwoDays(dateA, dateB) {
       zmanimB: dataB.times || {},
       hebrewDateA: hd.hebrewDateA,
       hebrewDateB: hd.hebrewDateB,
-      zmanimSource: 'Hebcal (גיבוי)',
+      zmanimSource: 'Hebcal',
     };
   } catch (e) {
-    console.error('Zmanim two days fallback fetch error:', e);
+    console.error('Zmanim two days fetch error:', e);
     return { zmanimA: {}, zmanimB: {}, hebrewDateA: '', hebrewDateB: '' };
   }
 }
@@ -285,26 +262,7 @@ export async function fetchShabbatInfo(date) {
       haftarah = resolveHaftarah({ parasha, specialShabbat, rawHaftarah });
     }
 
-    // Enrich candle lighting and havdalah from official Luach Itim LeBina
-    let zmanimSource = 'Hebcal';
-    try {
-      const fridayStr = date || getNextFriday();
-      const shabbatStr = addDays(fridayStr, 1);
-      const itimData = await fetchItimZmanimTwoDays(fridayStr, shabbatStr, cfg.cityName || cfg.horizonName, cfg.lat, cfg.lng);
-      if (itimData) {
-        if (itimData.timesA?.candleLighting) {
-          candleLightingIso = itimData.timesA.candleLighting;
-          candleLighting = formatTime(candleLightingIso, 'down');
-        }
-        const motzei = itimData.timesB?.tzeit7083deg || itimData.timesB?.tzeit85deg;
-        if (motzei) {
-          havdalah = formatTime(motzei, 'up');
-        }
-        zmanimSource = 'לוח עתים לבינה';
-      }
-    } catch (err) {
-      console.warn('[fetchShabbatInfo] Itim LeBina enrichment error:', err);
-    }
+    const zmanimSource = 'Hebcal';
 
     return { parasha, haftarah, candleLighting, candleLightingIso, havdalah, hebrewDate, molad, isRoshChodesh, specialShabbat, zmanimSource };
   } catch (e) {

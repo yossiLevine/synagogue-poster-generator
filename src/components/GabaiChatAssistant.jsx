@@ -363,7 +363,7 @@ export default function GabaiChatAssistant({
       {
         sender: 'bot',
         id: 'msg_welcome',
-        text: `שלום ר' גבאי! שבת שלום לקראת פרשת ${parasha} ${specialShabbat ? `(${specialShabbat})` : ''}. 🕍\nזמני היום חושבו לפי לוח עתים לבינה (הדלקת נרות: ${candleLighting}).\n\nבוא נעדכן את זמני השבת וההודעות בכמה שניות!`,
+        text: `שלום ר' גבאי! שבת שלום לקראת פרשת ${parasha} ${specialShabbat ? `(${specialShabbat})` : ''}. 🕍\nזמני היום חושבו לפי Hebcal (הדלקת נרות: ${candleLighting}).\n\nבוא נעדכן את זמני השבת וההודעות בכמה שניות!`,
       },
       {
         sender: 'bot',

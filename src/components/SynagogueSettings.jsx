@@ -104,7 +104,7 @@ export default function SynagogueSettings({ onChange, synagogueId, onSuccess, de
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-2xs space-y-2">
             <Label className="text-xs sm:text-sm font-bold flex items-center gap-1.5 text-foreground">
               <Sliders className="w-4 h-4 text-primary" />
-              <span>אופק ומיקום לחישוב זמני היום (לוח עתים לבינה)</span>
+              <span>אופק ומיקום לחישוב זמני היום</span>
             </Label>
             <Select value={customHorizon ? 'custom' : config.horizonName} onValueChange={handlePresetHorizon}>
               <SelectTrigger className="text-sm w-full h-10">

@@ -295,7 +295,7 @@ export default function PrayerTimesPoster({ data, themeId = 'classic', showQR = 
                   זמני היום — {config.cityName || ''}
                 </h3>
                 <span className="text-[10px] font-medium px-1.5 py-0.5 rounded opacity-75 border border-current" style={{ color: theme.titleColor }}>
-                  לפי לוח עתים לבינה
+                  לפי Hebcal
                 </span>
               </div>
               {/* Friday zmanim */}

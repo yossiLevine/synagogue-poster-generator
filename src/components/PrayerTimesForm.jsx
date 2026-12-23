@@ -1169,7 +1169,7 @@ export default function PrayerTimesForm({ onGenerate, onChange, dataToLoad, init
                   <h3 className="font-bold text-sm text-primary flex items-center gap-1.5">
                     <Clock className="w-4 h-4" /> זמני היום
                     <span className="text-[10px] font-normal bg-primary/10 text-primary px-1.5 py-0.5 rounded mr-1">
-                      לפי לוח עתים לבינה
+                      לפי Hebcal
                     </span>
                     {!showZmanimOnPoster && (
                       <span className="text-[10px] bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 px-1.5 py-0.5 rounded font-normal">
@@ -1234,7 +1234,7 @@ export default function PrayerTimesForm({ onGenerate, onChange, dataToLoad, init
                 <span>חוקי חישוב זמני תפילה של בית הכנסת (מתעדכנים בכל שבוע)</span>
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                חוקים אלו קובעים כיצד המערכת מחשבת אוטומטית בכל שבוע את שעות התפילה לפי לוח עתים לבינה (למשל: "20 דקות לפני הדלקת נרות", "08:30 שעה קבועה", "בזמן צאת שבת").
+                חוקים אלו קובעים כיצד המערכת מחשבת אוטומטית בכל שבוע את שעות התפילה לפי זמני היום (למשל: "20 דקות לפני הדלקת נרות", "08:30 שעה קבועה", "בזמן צאת שבת").
               </p>
             </div>
             <RelativeZmanimConfig onApply={(rules) => { handleApplyRules(rules); recheckRules(); }} isYomTov={isYomTov} />
